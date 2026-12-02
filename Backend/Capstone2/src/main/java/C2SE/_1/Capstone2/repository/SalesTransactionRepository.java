@@ -35,8 +35,8 @@ public interface SalesTransactionRepository extends JpaRepository<SalesTransacti
     List<SalesTransaction> findByCashierId(@Param("cashierId") Long cashierId);
 
     @Query("SELECT st FROM SalesTransaction st " +
-           "WHERE st.paymentMethod IN ('CASH', 'QR') " +
-           "AND COALESCE(st.paidAt, st.updatedAt, st.createdAt) BETWEEN :start AND :end")
+           "WHERE st.paymentMethod IN ('CASH', 'BANK_TRANSFER') " +
+           "AND st.paidAt BETWEEN :start AND :end")
     List<SalesTransaction> findPaidTransactionsInRange(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 
     @Query(value = "SELECT HOUR(DATE_ADD(COALESCE(st.paid_at, st.updated_at, st.created_at), INTERVAL :tzMinutes MINUTE)) as h, COUNT(*) as cnt, COALESCE(SUM(st.total_amount), 0) as rev " +
